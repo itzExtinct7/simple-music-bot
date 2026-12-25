@@ -1,0 +1,16 @@
+{
+  "name": "simple-music-bot",
+  "version": "2.0.0",
+  "description": "Discord music bot powered by Lavalink v4 and Shoukaku",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "discord.js": "^14.29.0",
+    "shoukaku": "^4.3.0"
+  }
+}
