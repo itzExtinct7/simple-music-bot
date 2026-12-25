@@ -1,6 +1,6 @@
 "use strict";
 
-const { EmbedBuilder, MessageFlags } = require("discord.js");
+const { EmbedBuilder } = require("discord.js");
 
 class MusicManager {
   constructor(client, shoukaku) {
@@ -58,11 +58,11 @@ class MusicManager {
       const reason = event?.reason;
       if (reason && reason !== "finished" && reason !== "loadFailed") return;
       try {
-        if (state.loop === "track" && state.current) {
+        if (reason === "finished" && state.loop === "track" && state.current) {
           await player.playTrack({ track: { encoded: state.current.encoded } });
           return;
         }
-        if (state.loop === "queue" && state.current) state.queue.push(state.current);
+        if (reason === "finished" && state.loop === "queue" && state.current) state.queue.push(state.current);
         await this.playNext(player.guildId);
       } catch (error) {
         console.error("[Music] Track-end handler failed:", error);
@@ -74,9 +74,14 @@ class MusicManager {
       const state = this.state(player.guildId);
       this.notify(state, "⚠️ Lavalink reported a track error. Waiting for the track-end event before advancing.");
     });
-    player.on("stuck", event => {
+    player.on("stuck", async event => {
       console.warn("[Music] Track stuck:", event);
-      this.playNext(player.guildId).catch(console.error);
+      try {
+        await player.stopTrack();
+        await this.playNext(player.guildId);
+      } catch (error) {
+        console.error("[Music] Could not recover from a stuck track:", error);
+      }
     });
   }
 
