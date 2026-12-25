@@ -1,11 +1,13 @@
+"use strict";
+
 module.exports = {
   name: "pause",
   description: "Pause the current track",
-  execute: async (interaction, shoukaku) => {
+  execute: async (interaction, music) => {
     await interaction.deferReply();
-    const player = shoukaku.players.get(interaction.guildId);
-    if (!player || !player.track) return interaction.editReply("❌ No track is playing.");
+    const player = music.getPlayer(interaction.guildId);
+    if (!player?.track) throw new Error("Nothing is playing.");
     await player.setPaused(true);
-    interaction.editReply("⏸️ Paused.");
+    return interaction.editReply("⏸️ Playback paused.");
   }
 };
