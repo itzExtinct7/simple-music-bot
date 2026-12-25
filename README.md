@@ -1,96 +1,52 @@
-# simple-music-bot
-A beginner-friendly Discord music bot you can set up in minutes — no coding required
+# Simple Music Bot — Lavalink Edition
 
-# 🎵 Discord Music Bot (No-Coding Setup)
+A Discord slash-command music bot powered by **Lavalink v4** and **Shoukaku 4.3**.
 
-A simple Discord Music Bot you can deploy in minutes — no programming knowledge required.
-This project is linked to my tutorial:
+## Features
 
-“How to make a music bot for Discord in 2 minutes!! (No Coding)”
+- Lavalink v4 playback through Shoukaku
+- Primary Lavalink node with optional backup node configuration
+- Queue and automatic next-track playback
+- Playlist enqueueing
+- `/play`, `/skip`, `/stop`, `/queue`, `/pause`, `/resume`
+- `/nowplaying`, `/status`, `/volume`, `/loop`
+- Lavalink reconnect/resume options and node-disconnect handling
 
-The repository will be continuously updated with improvements, fixes, and optional advanced features.
+## Requirements
 
-# ✨ Features
+- Node.js 20 or newer
+- Discord bot application with a token and application/client ID
+- Lavalink v4.2.0 or newer (4.2+ is required for Discord DAVE voice support)
+- Shoukaku 4.3.0 or newer
 
-Play music from YouTube links
+## Install
 
-Queue system
-
-Skip & stop controls
-
-Auto-disconnect when idle
-
-Works 24/7 when hosted
-
-Beginner friendly setup
-
-No coding required (basic config only)
-
-# 🚀 Quick Setup
-1. Clone the repository
-git clone https://github.com/itzExtinct7/simple-music-bot
-
-cd YOUR_REPO NAME
-
-# 2. Install dependencies
+```bash
 npm install
+npm start
+```
 
-# 3. Create bot on Discord
+## Environment variables
 
-Go to: https://discord.com/developers/applications
+Set these in your hosting panel. Do not commit tokens or passwords to GitHub.
 
-Click New Application
+| Variable | Required | Description |
+| --- | --- | --- |
+| `DISCORD_TOKEN` | Yes | Discord bot token |
+| `CLIENT_ID` | Yes | Discord application/client ID |
+| `LAVALINK_HOST` | No | Primary node hostname (default: `freelavalinkvinster.in`) |
+| `LAVALINK_PORT` | No | Primary node port (default: `443`) |
+| `LAVALINK_PASSWORD` | Yes | Primary node password |
+| `LAVALINK_SECURE` | No | `true` for TLS/WSS (default: `true`) |
+| `LAVALINK_BACKUP_HOST` | No | Backup node hostname |
+| `LAVALINK_BACKUP_PORT` | No | Backup node port |
+| `LAVALINK_BACKUP_PASSWORD` | No | Backup node password |
+| `LAVALINK_BACKUP_SECURE` | No | Backup TLS setting (default: `true`) |
 
-Open Bot tab
+The backup node is enabled only when its host, port, and password are all set. Use a genuinely separate Lavalink server for failover.
 
-Click Add Bot
+## Notes
 
-Enable:
-
-MESSAGE CONTENT INTENT
-
-SERVER MEMBERS INTENT (if needed)
-
-Copy the Bot Token
-
-# 4. Start the bot
-node index.js
-
-# 🎧 Commands
-Command	Description
-!play <url>	Plays song
-!skip	Skips current song
-!stop	Stops music & clears queue
-!queue	Shows current queue
-!pause	Pause music
-!resume	Resume music
-
-(More commands will be added in updates)
-
-# 🌐 24/7 Hosting Options
-
-You can host on:
-
-Local PC (only works when PC is ON)
-
-Cloud VPS
-
-Free hosting platforms (limited uptime)
-
-Hosting guide will be added soon.
-
-# 🛠 Troubleshooting
-Bot joins but no sound
-
-Make sure:
-
-Bot has speaker permission
-
-Correct voice channel
-
-FFmpeg installed (if required)
-
-# 🤝 Contributing
-
-Pull requests are welcome!
-If you want a feature added, open an issue.
+- The Lavalink URL format is `host:port` without `https://`; set `secure=true` when the endpoint uses TLS.
+- Search queries use Lavalink's `ytsearch:` source prefix. URL playback depends on the source plugins enabled on your Lavalink server.
+- Node failover depends on the backup being reachable and compatible. It cannot be tested until both endpoints are configured.
