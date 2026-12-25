@@ -1,13 +1,11 @@
+"use strict";
+
 module.exports = {
   name: "stop",
-  description: "Stop playback and leave voice channel",
-  execute: async (interaction, shoukaku) => {
+  description: "Stop playback, clear the queue and leave voice",
+  execute: async (interaction, music) => {
     await interaction.deferReply();
-    const player = shoukaku.players.get(interaction.guildId);
-    if (!player) return interaction.editReply("❌ Bot is not in a voice channel.");
-    await player.destroy();
-    interaction.editReply("🛑 Playback stopped and disconnected.");
+    await music.stop(interaction.guildId);
+    return interaction.editReply("⏹️ Playback stopped, queue cleared and disconnected.");
   }
 };
-
-
