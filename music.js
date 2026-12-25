@@ -72,8 +72,7 @@ class MusicManager {
     player.on("exception", event => {
       console.error("[Music] Lavalink track exception:", event);
       const state = this.state(player.guildId);
-      this.notify(state, "⚠️ The current track failed. Trying the next track…");
-      this.playNext(player.guildId).catch(console.error);
+      this.notify(state, "⚠️ Lavalink reported a track error. Waiting for the track-end event before advancing.");
     });
     player.on("stuck", event => {
       console.warn("[Music] Track stuck:", event);
